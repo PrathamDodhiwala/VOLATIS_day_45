@@ -1,0 +1,2 @@
+window,minimum_prior,q_low,q_normal,q_elevated
+20,60,0.25,0.75,0.9

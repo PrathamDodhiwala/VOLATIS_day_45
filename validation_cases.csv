@@ -1,0 +1,75 @@
+test_id,test,input,formula,expected,tolerance,reference_actual,reference_status,application_actual,application_status
+V001,Simple return,"100,110",110/100-1,0.1,1e-08,0.10000000000000009,Pass,,Pending
+V002,Log return,"100,110",ln(1.1),0.0953101798043,1e-08,0.09531017980432493,Pass,,Pending
+V003,Cumulative return,"+.1,-.1",1.1*.9-1,-0.01,1e-08,-0.009999999999999898,Pass,,Pending
+V004,Geometric return,"100,121,2 periods",(121/100)^.5-1,0.1,1e-08,0.10000000000000009,Pass,,Pending
+V005,Sample variance,"-.01,.01",sum(x-mean)^2/(n-1),0.0002,1e-08,0.0002,Pass,,Pending
+V006,Standard deviation,variance .0002,sqrt(v),0.0141421356237,1e-08,0.01414213562373095,Pass,,Pending
+V007,Annualisation,daily sd .01,sd*sqrt(252),0.158745078664,1e-08,0.15874507866387544,Pass,,Pending
+V008,Constant rolling 5,5 values .01,sample sd,0,1e-08,0.0,Pass,,Pending
+V009,Insufficient rolling 5,4 valid values,full window required,blank,1e-08,,Pending,,Pending
+V010,Constant rolling 10,10 values .01,sample sd,0,1e-08,1.828559098217032e-18,Pass,,Pending
+V011,Insufficient rolling 10,9 valid values,full window required,blank,1e-08,,Pending,,Pending
+V012,Constant rolling 20,20 values .01,sample sd,0,1e-08,1.7797887332061147e-18,Pass,,Pending
+V013,Insufficient rolling 20,19 valid values,full window required,blank,1e-08,,Pending,,Pending
+V014,Constant rolling 30,30 values .01,sample sd,0,1e-08,1.7643790169011568e-18,Pass,,Pending
+V015,Insufficient rolling 30,29 valid values,full window required,blank,1e-08,,Pending,,Pending
+V016,Constant rolling 60,60 values .01,sample sd,0,1e-08,1.7493627521903237e-18,Pass,,Pending
+V017,Insufficient rolling 60,59 valid values,full window required,blank,1e-08,,Pending,,Pending
+V018,Constant rolling 90,90 values .01,sample sd,0,1e-08,1.7444418908187557e-18,Pass,,Pending
+V019,Insufficient rolling 90,89 valid values,full window required,blank,1e-08,,Pending,,Pending
+V020,Constant rolling 252,252 values .01,sample sd,0,1e-08,0.0,Pass,,Pending
+V021,Insufficient rolling 252,251 valid values,full window required,blank,1e-08,,Pending,,Pending
+V022,EWMA lambda 0.9,h=.0001; shock=.04,0.9*.0001+(1-0.9)*.0016,0.00024999999999999995,1e-08,0.00024999999999999995,Pass,,Pending
+V023,EWMA lambda 0.94,h=.0001; shock=.04,0.94*.0001+(1-0.94)*.0016,0.0001900000000000001,1e-08,0.00019000000000000006,Pass,,Pending
+V024,EWMA lambda 0.97,h=.0001; shock=.04,0.97*.0001+(1-0.97)*.0016,0.00014500000000000006,1e-08,0.00014500000000000006,Pass,,Pending
+V025,GARCH shock -0.04,"omega=.000002,a=.08,b=.9,h=.0001",omega+a*z^2+b*h,0.00022,1e-08,0.00022000000000000003,Pass,,Pending
+V026,GARCH shock 0.04,"omega=.000002,a=.08,b=.9,h=.0001",omega+a*z^2+b*h,0.00022,1e-08,0.00022000000000000003,Pass,,Pending
+V027,ARCH,"omega=.00002,a=.2,z=.04",omega+a*z²,0.00034,1e-08,0.00034,Pass,,Pending
+V028,Unconditional variance,"omega=.000002,p=.98",omega/(1-p),0.0001,1e-08,9.999999999999991e-05,Pass,,Pending
+V029,Half life,p=.98,ln(.5)/ln(p),34.309618491,1e-06,34.309618491520645,Pass,,Pending
+V030,Student standardisation,nu=6,sqrt(4/6),0.816496580927,1e-08,0.816496580927726,Pass,,Pending
+V031,Parkinson,"H=110,L=90",ln(H/L)^2/(4ln2),0.014523873553353111,1e-06,,Pending,,Pending
+V032,Garman Klass,"H=110,L=90,O=C=100",.5ln(H/L)^2,0.020134364008631726,1e-06,,Pending,,Pending
+V033,Rogers Satchell,"H=110,L=90,O=C=100",ln(1.1)^2+ln(.9)^2,0.020184868634015807,1e-06,,Pending,,Pending
+V034,Normal VaR 0.95,sd=.01,sigma*normal quantile,0.016448536269514723,1e-08,,Pending,,Pending
+V035,Normal ES 0.95,sd=.01,sigma*phi(q)/(1-c),0.020627128075074257,1e-08,,Pending,,Pending
+V036,Student VaR 0.95,"sd=.01,nu=6",sigma*sqrt(4/6)*t quantile,0.015866000551669257,1e-08,,Pending,,Pending
+V037,Normal VaR 0.99,sd=.01,sigma*normal quantile,0.02326347874040841,1e-08,,Pending,,Pending
+V038,Normal ES 0.99,sd=.01,sigma*phi(q)/(1-c),0.02665214220345806,1e-08,,Pending,,Pending
+V039,Student VaR 0.99,"sd=.01,nu=6",sigma*sqrt(4/6)*t quantile,0.02565978006276703,1e-08,,Pending,,Pending
+V040,Target 0.05,"forecast=.2,cap=1","min(1,target/.2)",0.25,1e-08,0.25,Pass,,Pending
+V041,Cash 0.05,forecast=.2,1-target/.2,0.75,1e-08,0.75,Pass,,Pending
+V042,Target 0.1,"forecast=.2,cap=1","min(1,target/.2)",0.5,1e-08,0.5,Pass,,Pending
+V043,Cash 0.1,forecast=.2,1-target/.2,0.5,1e-08,0.5,Pass,,Pending
+V044,Target 0.15,"forecast=.2,cap=1","min(1,target/.2)",0.7499999999999999,1e-08,0.7499999999999999,Pass,,Pending
+V045,Cash 0.15,forecast=.2,1-target/.2,0.2500000000000001,1e-08,0.2500000000000001,Pass,,Pending
+V046,Zero price,"P0=0,P1=100",reject denominator,error,1e-08,,Pending,,Pending
+V047,Negative price,P=-1,positive price required,error,1e-08,,Pending,,Pending
+V048,Duplicate,same asset/date twice,unique key,error,1e-08,,Pending,,Pending
+V049,Missing price,"100,blank,110",no bridging,blank,1e-08,,Pending,,Pending
+V050,Invalid OHLC,"O=100,H=90,L=80,C=100","H>=max(O,C)",error,1e-08,,Pending,,Pending
+V051,Invalid lambda,1.2,0<lambda<1,error,1e-08,,Pending,,Pending
+V052,Negative alpha,-.1,alpha>=0,error,1e-08,,Pending,,Pending
+V053,Nonstationary GARCH,"a=.1,b=.9",a+b<1,undefined long-run variance,1e-08,,Pending,,Pending
+V054,Invalid Student df,2,df>2,error,1e-08,,Pending,,Pending
+V055,Regime boundary,"v=.2,q25=.2",v<=q25,Low,1e-08,,Pending,,Pending
+V056,Regime transition,"3 Low->Low,1 Low->Normal",3/4,0.75,1e-08,,Pending,,Pending
+V057,Regime duration,Low Low Normal Low,mean Low run length,1.5,1e-08,,Pending,,Pending
+V058,Forecast origin,date t shock unknown,use only t-1 for forecast t,no change,1e-08,,Pending,,Pending
+V059,Variance aggregation,"h=.0001,.0002",sum,0.0003,1e-08,,Pending,,Pending
+V060,MAE,"pred .1,.3; actual .2,.2",mean absolute error,0.1,1e-08,,Pending,,Pending
+V061,RMSE,"pred .1,.3; actual .2,.2",sqrt(mean squared error),0.1,1e-08,,Pending,,Pending
+V062,QLIKE,"pred=.2,target=.1",ln(.2)+.1/.2,-1.1094379124341003,1e-08,,Pending,,Pending
+V063,Zero forecast variance,pred=0,strictly positive,error,1e-08,,Pending,,Pending
+V064,Covariance,"sd=.1,.2,rho=.5",sd1*sd2*rho,0.01,1e-08,,Pending,,Pending
+V065,Portfolio variance,"w=.5,.5; v=.01,.04,cov=.01",wCw,0.0175,1e-08,,Pending,,Pending
+V066,NonPSD covariance,"[[1,2],[2,1]]",minimum eigenvalue>=0,error,1e-08,,Pending,,Pending
+V067,Exceedance,"return=-.03,VaR=.02",-r>VaR,1,1e-08,,Pending,,Pending
+V068,Cap,"target=.15,forecast=.05","min(1,3)",1,1e-08,,Pending,,Pending
+V069,Transaction cost,"trade=10000,c=.001",trade*c,10,1e-08,,Pending,,Pending
+V070,GJR asymmetry,"e=-.04,a=.06,g=.08,b=.88,h=.0001,omega=.000002",omega+(a+g)e²+b*h,0.000314,1e-08,,Pending,,Pending
+V071,EGARCH negative,"z=-2,h=.0001",exp(-.2+.15*(2-sqrt(2/pi))+.98*ln(h)+.2),0.00014398286642067567,1e-08,,Pending,,Pending
+V072,Skew symmetric,"-1,0,1",sample skew,0,1e-08,,Pending,,Pending
+V073,Excess kurtosis,"-1,-1,1,1",adjusted sample excess kurtosis,-6,1e-08,,Pending,,Pending
+V074,Combined severe,"omega=.000006,a=.10,b=.89,e=-.08,h=.0001",omega+a*e²+b*h,0.000735,1e-08,,Pending,,Pending

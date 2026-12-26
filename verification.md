@@ -1,0 +1,2 @@
+# Verification
+Four original source CSVs byte-identical to QUANTUM. 31,500 positive close prices and unique asset-date keys; recomputed simple returns agree with source; all 31,500 synthetic OHLC rows satisfy bounds. Training correlation eigenvalues nonnegative and four portfolio risk contributions reconcile. 74 validation fixtures; 29 numerical checks executed and passed, 45 fixtures pending, all application tests pending. Workbook archives structurally readable; full formula and visual audit not performed.
